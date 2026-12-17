@@ -3,6 +3,7 @@
 [![Python](https://img.shields.io/badge/python-3.9%2B-blue?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.104-%00030A?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![CI](https://github.com/Fararouille/tour-booking-widget/actions/workflows/ci.yml/badge.svg)](https://github.com/Fararouille/tour-booking-widget/actions/workflows/ci.yml)
 
 A self-hosted, embeddable **tour booking widget** with a full admin panel. Define your tour programs (dates, vehicles, hotels, activities), then drop a single snippet into any website — visitors pick a date, see live pricing, and submit a booking.
 
@@ -167,6 +168,23 @@ tour-booking-widget/
         ├── widget.py        # Public widget API
         └── embed_widget.py  # Embed HTML page
 ```
+
+## Testing
+
+A 28-test pytest suite covers health checks, admin auth (JWT), program CRUD,
+the public widget endpoints, booking price math, spot reservation and the
+hotel/stop/activity resources. Every test runs against its own throwaway
+SQLite file, so your real database is never touched.
+
+```bash
+pip install -r requirements.txt
+pip install pytest "httpx==0.27.2"   # httpx <0.28 required by fastapi 0.104
+pytest
+```
+
+CI (`.github/workflows/ci.yml`) runs the suite on **Ubuntu and Windows ×
+Python 3.11/3.12**, then boots the API with uvicorn and probes `/health`,
+`/` and `/api/public/widget/programs` as a live smoke test.
 
 ## Deployment
 
