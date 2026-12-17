@@ -1,0 +1,38 @@
+<!--
+  Tour Booking Widget - Embed Snippet (REFRESH-PROOF)
+
+  Why it's built this way:
+  1. The iframe is created by JavaScript AFTER the page loads, so CMS
+     lazy-loading (which only applies to iframes parsed from static HTML)
+     never touches it. No loading="lazy" is ever set.
+  2. Idempotent guard (host.querySelector('iframe')): if the host page
+     re-executes this script on scroll, it sees the iframe already exists
+     and does NOTHING. The widget is never re-created, so it never reloads
+     and never wipes the visitor's selections.
+
+  Usage:
+  1) Copy this WHOLE block into ONE HTML widget/block on your page
+  2) Set data-api-url to where your Tour Booking API is hosted
+  3) Change data-program-slug to the program you want to show
+-->
+<div id="tourbooking-embed"></div>
+<script data-api-url="https://your-api.example.com" data-program-slug="my-first-tour">
+(function(){
+  var host = document.getElementById('tourbooking-embed');
+  if (!host) return;
+  // REFRESH GUARD: if the iframe already exists, never create another one.
+  if (host.querySelector('iframe')) return;
+
+  var el = document.currentScript;
+  var API = (el && el.getAttribute('data-api-url')) || '';
+  var SLUG = (el && el.getAttribute('data-program-slug')) || '';
+
+  var f = document.createElement('iframe');
+  f.src = API + '/embed/widget?program_slug=' + encodeURIComponent(SLUG);
+  f.width = '100%';
+  f.height = '1200';
+  f.style.cssText = 'border:none;border-radius:16px;display:block;background:#f8fafc;';
+  f.setAttribute('allow', 'payment');
+  host.appendChild(f);
+})();
+</script>
